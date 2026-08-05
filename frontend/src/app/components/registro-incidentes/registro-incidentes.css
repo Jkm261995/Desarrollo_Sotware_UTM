@@ -1,0 +1,83 @@
+/* ========================================================================= */
+/* ESTILOS DEL COMPONENTE REGISTRO DE INCIDENTES                             */
+/* Propósito: Estilar el formulario con campos amplios, enfoque visual      */
+/*            y diseño limpio centrado.                                      */
+/* ========================================================================= */
+
+/* Contenedor principal para centrar la tarjeta del formulario */
+.form-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Tarjeta contenedora del formulario */
+.form-card {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-top: 4px solid #2563eb; /* Borde superior azul institucional */
+}
+
+/* Título de la sección */
+.form-title {
+  color: #1e293b;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+/* Agrupador de label e input */
+.form-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Estilos para etiquetas de texto */
+.form-group label {
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+/* Estilos unificados para inputs, selects y textareas */
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* Indicador visual al hacer clic/foco sobre el campo */
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Botón principal de guardar registro */
+.btn-submit {
+  width: 100%;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 1rem;
+}
+
+/* Estado hover sobre el botón de envío */
+.btn-submit:hover {
+  background-color: #1d4ed8;
+}

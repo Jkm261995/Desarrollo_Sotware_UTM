@@ -1,0 +1,84 @@
+/* ========================================================================= */
+/* ESTILOS DEL COMPONENTE DASHBOARD (Responsive Grid & Cards)                */
+/* Propósito: Formatear las tarjetas de resumen con sombras, colores         */
+/*            distintivos e integración responsive mediante CSS Grid.        */
+/* ========================================================================= */
+
+/* Contenedor principal de la sección */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Estilo del título del Dashboard */
+.dashboard-title {
+  color: #0f172a;            /* Azul/Gris oscuro (Slate 900) */
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700; 
+}
+
+/* Rejilla adaptativa con CSS Grid */
+.metrics-grid {
+  display: grid;
+  /* repeat(auto-fit, minmax(...)): Adapta el número de columnas según el ancho disponible */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;               /* Espaciado entre tarjetas */
+}
+
+/* Estilo general de las tarjetas métricas */
+.metric-card {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border-left: 5px solid #cbd5e1; /* Borde lateral genérico */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el cursor sobre las tarjetas */
+.metric-card:hover {
+  transform: translateY(-3px); /* Eleva sutilmente la tarjeta */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Colores específicos para el borde de cada indicador */
+.card-total {
+  border-left-color: #3b82f6; /* Borde Azul (Total) */
+}
+
+.card-pending {
+  border-left-color: #f59e0b; /* Borde Naranja (Pendientes) */
+}
+
+.card-resolved {
+  border-left-color: #10b981; /* Borde Verde (Resueltos) */
+}
+
+/* Estilo del icono en la tarjeta */
+.card-icon {
+  font-size: 2.25rem;
+  background-color: #f8fafc;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+/* Información textual dentro de la tarjeta */
+.card-info h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;            /* Gris neutro */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-info .metric-value {
+  margin: 0.25rem 0 0 0;
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #1e293b;
+}
