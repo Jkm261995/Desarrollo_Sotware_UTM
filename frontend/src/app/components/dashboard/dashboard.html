@@ -1,0 +1,43 @@
+<!-- ========================================================================= -->
+<!-- COMPONENTE: DASHBOARD (Panel de Métricas)                                 -->
+<!-- Propósito: Mostrar un resumen visual cuantitativo del estado de los       -->
+<!--            incidentes registrados en la base de datos.                    -->
+<!-- ========================================================================= -->
+
+<section class="dashboard-container">
+  <!-- Título principal del módulo de métricas -->
+  <h2 class="dashboard-title">📊 Resumen de Métricas</h2>
+
+  <!-- Rejilla contenedora para las tarjetas de contadores -->
+  <div class="metrics-grid">
+
+    <!-- Tarjeta 1: Total de Tickets -->
+    <div class="metric-card card-total">
+      <div class="card-icon">📁</div>
+      <div class="card-info">
+        <h3>Total Tickets</h3>
+        <!-- Valor dinámico que posteriormente conectaremos con la API -->
+        <p class="metric-value">0</p>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2: Tickets Pendientes / Abiertos -->
+    <div class="metric-card card-pending">
+      <div class="card-icon">⏳</div>
+      <div class="card-info">
+        <h3>Pendientes</h3>
+        <p class="metric-value">0</p>
+      </div>
+    </div>
+
+    <!-- Tarjeta 3: Tickets Resueltos / Cerrados -->
+    <div class="metric-card card-resolved">
+      <div class="card-icon">✅</div>
+      <div class="card-info">
+        <h3>Resueltos</h3>
+        <p class="metric-value">0</p>
+      </div>
+    </div>
+
+  </div>
+</section>

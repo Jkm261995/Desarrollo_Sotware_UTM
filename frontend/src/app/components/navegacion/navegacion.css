@@ -1,0 +1,60 @@
+/* ========================================================================= */
+/* ESTILOS DEL COMPONENTE DE NAVEGACIÓN (Responsive Design)                  */
+/* Propósito: Definir colores, alineación flexible y adaptabilidad móvil.   */
+/* ========================================================================= */
+
+/* Estilos de la barra de navegación contenedora */
+.navbar-header {
+  background-color: #1e293b; /* Color de fondo oscuro (Slate 800) profesional */
+  color: #ffffff;            /* Texto en color blanco para contraste */
+  padding: 1rem 2rem;        /* Relleno interno: 1rem arriba/abajo, 2rem a los lados */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Sombra inferior sutil */
+}
+
+/* Alineación interna con Flexbox */
+.navbar-container {
+  display: flex;             /* Activamos el modelo de caja flexible */
+  justify-content: space-between; /* Empuja la marca a la izquierda y enlaces a la derecha */
+  align-items: center;       /* Alinea los elementos verticalmente al centro */
+  max-width: 1200px;         /* Ancho máximo contenido */
+  margin: 0 auto;            /* Centra la barra horizontalmente en la pantalla */
+}
+
+/* Estilos de la marca / logotipo */
+.brand {
+  display: flex;             /* Flexbox para alinear el icono y el texto */
+  align-items: center;       /* Centrado vertical de icono y texto */
+  gap: 0.75rem;              /* Espacio de separación entre icono y texto */
+  font-size: 1.25rem;        /* Tamaño de fuente destacado */
+  font-weight: bold;         /* Texto en negrita */
+}
+
+/* Estilos del contenedor de enlaces */
+.nav-links {
+  display: flex;             /* Mantiene los botones alineados en fila horizontal */
+  gap: 1rem;                 /* Espacio entre cada botón de navegación */
+}
+
+/* Estilos individuales para los botones de navegación */
+.nav-btn {
+  color: #94a3b8;            /* Color de texto secundario (gris claro) */
+  text-decoration: none;     /* Quita el subrayado por defecto de los enlaces */
+  padding: 0.5rem 1rem;      /* Espaciamiento interno del botón */
+  border-radius: 0.375rem;   /* Bordes ligeramente redondeados */
+  transition: all 0.3s ease; /* Transición suave para efectos hover */
+  cursor: pointer;           /* Cambia el puntero al pasar el mouse */
+}
+
+/* Estado al pasar el mouse (hover) o botón activo */
+.nav-btn:hover, .nav-btn.active {
+  background-color: #334155; /* Fondo gris más claro al pasar el mouse */
+  color: #ffffff;            /* Texto cambia a blanco puro */
+}
+
+/* MEDIA QUERY: Adaptabilidad a pantallas pequeñas (Celulares/Tablets < 768px) */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-direction: column;  /* Cambia la orientación de fila a columna en celulares */
+    gap: 1rem;               /* Apila la marca y los botones verticalmente */
+  }
+}

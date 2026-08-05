@@ -1,0 +1,22 @@
+<!-- ========================================================================= -->
+<!-- COMPONENTE RAÍZ: APP.COMPONENT.HTML                                      -->
+<!-- Propósito: Ensamblar y renderizar de forma secuencial todos los           -->
+<!--            componentes de la SPA para estructurar la interfaz completa.    -->
+<!-- ========================================================================= -->
+
+<!-- 1. Cabecera / Barra de Navegación superior -->
+<app-navegacion></app-navegacion>
+
+<!-- Contenedor principal de las vistas operativas -->
+<main class="main-content">
+  
+  <!-- 2. Panel de Métricas e Indicadores de Resumen -->
+  <app-dashboard></app-dashboard>
+
+  <!-- 3. Formulario para la Creación de Nuevos Incidentes -->
+  <app-registro-incidentes></app-registro-incidentes>
+
+  <!-- 4. Tabla Interactiva con el Historial de Tickets -->
+  <app-listado-tickets></app-listado-tickets>
+
+</main>

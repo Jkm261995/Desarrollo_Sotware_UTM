@@ -1,0 +1,52 @@
+<!-- ========================================================================= -->
+<!-- COMPONENTE: LISTADO DE TICKETS (Tabla CRUD de Incidentes)                 -->
+<!-- Propósito: Presentar los registros de la base de datos en formato de      -->
+<!--            tabla interactiva con botones para cambiar estado o eliminar.  -->
+<!-- ========================================================================= -->
+
+<section class="table-container">
+  <div class="table-card">
+    <div class="table-header">
+      <h2 class="table-title">📋 Historial e Incidentes Registrados</h2>
+    </div>
+
+    <!-- Contenedor con scroll horizontal automático para dispositivos móviles -->
+    <div class="responsive-table-wrapper">
+      <table class="tickets-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Categoría</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Fila de ejemplo / Maqueta base (Luego se iterará dinámicamente) -->
+          <tr>
+            <td class="col-id">#1</td>
+            <td class="col-title">
+              <strong>Falla de red en piso 2</strong>
+              <small class="ticket-desc">Los equipos no obtienen dirección IP automática</small>
+            </td>
+            <td><span class="badge badge-category">Redes</span></td>
+            <td><span class="badge badge-priority-high">🔴 Alta</span></td>
+            <td><span class="badge badge-status-open">Abierto</span></td>
+            <td class="col-actions">
+              <!-- Botón para cambiar estado (PUT) -->
+              <button class="btn-action btn-resolve" title="Marcar como Resuelto">
+                ✅ Resolver
+              </button>
+              <!-- Botón para eliminar (DELETE) -->
+              <button class="btn-action btn-delete" title="Eliminar Incidente">
+                🗑️ Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
