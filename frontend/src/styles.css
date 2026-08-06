@@ -1,67 +1,30 @@
 /* ========================================================================= */
-/* NAVEGACIÓN Y MODO OSCURO (CORRECCIÓN TOTAL DE CONTRASTE Y DESPLAZAMIENTO)  */
+/* CORRECCIÓN FORZADA DE TABLA EN MODO OSCURO (BOOTSTRAP 5 OVERRIDE)          */
 /* ========================================================================= */
 
-/* Desplazamiento suave para la navegación interna por ID */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Fondo general y texto base */
-body.dark-mode {
-  background-color: #0f172a !important;
-  color: #f8fafc !important;
-}
-
-/* Tarjetas contenedoras */
-body.dark-mode .card {
+/* Sobreescribe las celdas y filas directas de Bootstrap */
+body.dark-mode .table,
+body.dark-mode .table > :not(caption) > * > * {
   background-color: #1e293b !important;
   color: #f8fafc !important;
   border-color: #334155 !important;
 }
 
-/* Forzar color de texto claro en etiquetas, textos pequeños y descripciones */
-body.dark-mode label,
-body.dark-mode small,
-body.dark-mode h5,
-body.dark-mode h6,
-body.dark-mode .text-muted {
+/* Color de texto para ID, Título y Texto base */
+body.dark-mode .table td,
+body.dark-mode .table td div,
+body.dark-mode .table td span:not(.badge) {
+  color: #ffffff !important;
+}
+
+/* Color para la descripción del ticket */
+body.dark-mode .table td small {
   color: #cbd5e1 !important;
 }
 
-/* Inputs, Selects y Textareas */
-body.dark-mode .form-control,
-body.dark-mode .form-select {
-  background-color: #0f172a !important;
-  color: #f8fafc !important;
-  border-color: #475569 !important;
-}
-
-/* CORRECCIÓN CRÍTICA DE LA TABLA EN MODO OSCURO */
-body.dark-mode .table {
-  --bs-table-bg: transparent !important;
-  --bs-table-color: #f8fafc !important;
-  color: #f8fafc !important;
-}
-
-body.dark-mode .table tr,
-body.dark-mode .table td,
-body.dark-mode .table th {
-  background-color: #1e293b !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
-}
-
-body.dark-mode .table td div {
-  color: #ffffff !important; /* Título visible */
-}
-
-body.dark-mode .table td small {
-  color: #94a3b8 !important; /* Descripción legible */
-}
-
-body.dark-mode .table-light,
+/* Encabezados de la tabla */
 body.dark-mode .table thead th {
   background-color: #0f172a !important;
-  color: #38bdf8 !important; /* Azul cyan para los encabezados */
+  color: #38bdf8 !important; /* Azul cyan claro para los títulos */
+  border-color: #334155 !important;
 }
