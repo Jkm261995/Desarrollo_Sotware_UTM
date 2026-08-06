@@ -1,4 +1,9 @@
-import { Component } from '@angular/core';
+// =========================================================================
+// COMPONENTE NAVEGACIÓN
+// Propósito: Gestionar la barra superior de la aplicación y alternar tema visual.
+// =========================================================================
+
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,17 +13,10 @@ import { CommonModule } from '@angular/common';
   templateUrl: './navegacion.html',
   styleUrl: './navegacion.css'
 })
-export class Navegacion {
-  // Variable para controlar el estado del botón
-  esModoOscuro: boolean = false;
+export class NavegacionComponent {
+  // Recibe el estado actual del modo oscuro desde el componente padre (App)
+  @Input() esModoOscuro: boolean = true;
 
-  // Alterna la clase 'dark-mode' en la etiqueta <body> del documento
-  toggleModoOscuro() {
-    this.esModoOscuro = !this.esModoOscuro;
-    if (this.esModoOscuro) {
-      document.body.classList.add('dark-mode');
-    } else {
-      document.body.classList.remove('dark-mode');
-    }
-  }
+  // Emite el evento al componente padre para alternar entre modo claro y oscuro
+  @Output() toggleTema = new EventEmitter<void>();
 }

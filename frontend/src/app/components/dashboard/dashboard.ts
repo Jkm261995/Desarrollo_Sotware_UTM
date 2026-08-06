@@ -1,11 +1,11 @@
-// ========================================================================= //
-// COMPONENTE: DASHBOARD.TS (RESUMEN DE MÉTRICAS)                            //
-// Propósito: Recibir métricas dinámicas desde el componente padre mediante  //
-//            los decoradores @Input() y permitir su renderizado visual.     //
-// ========================================================================= //
+// =========================================================================
+// COMPONENTE DASHBOARD
+// Propósito: Calcular y renderizar las métricas generales de las incidencias.
+// =========================================================================
 
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Ticket } from '../../app';
 
 @Component({
   selector: 'app-dashboard',
@@ -14,13 +14,22 @@ import { CommonModule } from '@angular/common';
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
-export class Dashboard {
-  // Decorador @Input(): Permite que la variable 'total' reciba datos desde fuera (componente padre)
-  @Input() total: number = 0;
+export class DashboardComponent {
+  // Arreglo de tickets enviado desde el componente principal
+  @Input() tickets: Ticket[] = [];
 
-  // Decorador @Input(): Permite recibir el total de tickets en estado Pendiente
-  @Input() pendientes: number = 0;
+  // Obtiene la cantidad total de registros en el sistema
+  get totalTickets(): number {
+    return this.tickets.length;
+  }
 
-  // Decorador @Input(): Permite recibir el total de tickets en estado Resuelto
-  @Input() resueltos: number = 0;
+  // Filtra y retorna los tickets con estado activo o pendiente
+  get ticketsPendientes(): number {
+    return this.tickets.filter(t => t.estado === 'Pendiente' || t.estado === 'Abierto').length;
+  }
+
+  // Filtra y retorna el total de tickets marcados como resueltos
+  get ticketsResueltos(): number {
+    return this.tickets.filter(t => t.estado === 'Resuelto').length;
+  }
 }

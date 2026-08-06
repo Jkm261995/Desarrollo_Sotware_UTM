@@ -1,12 +1,12 @@
-// ========================================================================= //
-// COMPONENTE: REGISTRO-INCIDENTES.TS                                        //
-// Propósito: Captura los datos del formulario y evita la recarga de página  //
-//            desencadenada por el navegador.                                //
-// ========================================================================= //
+// =========================================================================
+// COMPONENTE REGISTRO DE INCIDENTES
+// Propósito: Capturar los datos del formulario y solicitar la creación del ticket.
+// =========================================================================
 
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Ticket } from '../../app';
 
 @Component({
   selector: 'app-registro-incidentes',
@@ -15,41 +15,31 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './registro-incidentes.html',
   styleUrl: './registro-incidentes.css'
 })
-export class RegistroIncidentes {
-  // Emisor de evento para enviar el objeto creado hacia el componente padre (App)
-  @Output() ticketCreado = new EventEmitter<any>();
+export class RegistroIncidentesComponent {
+  // Notifica al componente padre los datos de la nueva incidencia
+  @Output() ticketCreado = new EventEmitter<Omit<Ticket, 'id' | 'estado'>>();
 
-  // Variables enlazadas a los campos del formulario con [(ngModel)]
+  // Modelos de datos vinculados al HTML mediante [(ngModel)]
   titulo: string = '';
   categoria: string = '';
   prioridad: string = '';
   descripcion: string = '';
 
-  // Función principal para guardar el incidente
-  guardarIncidente(event: Event) {
-    // 1. FRENO DE RECARGA: Cancela el comportamiento nativo del navegador que modifica la URL
-    if (event) {
-      event.preventDefault();
-    }
-
-    // 2. Validar que los campos principales no estén vacíos
-    if (!this.titulo || !this.categoria || !this.prioridad) {
-      alert('Por favor completa todos los campos requeridos.');
+  // Procesa el formulario, valida campos vacíos y emite el evento
+  onSubmit(): void {
+    if (!this.titulo || !this.categoria || !this.prioridad || !this.descripcion) {
       return;
     }
 
-    // 3. Crear el objeto con la información ingresada por el usuario
-    const nuevoIncidente = {
+    // Envío del payload con los datos ingresados
+    this.ticketCreado.emit({
       titulo: this.titulo,
       categoria: this.categoria,
       prioridad: this.prioridad,
       descripcion: this.descripcion
-    };
+    });
 
-    // 4. Emitir el nuevo incidente hacia el componente padre (App)
-    this.ticketCreado.emit(nuevoIncidente);
-
-    // 5. Restablecer los campos de texto del formulario a vacío
+    // Reinicia los campos del formulario tras la emisión
     this.titulo = '';
     this.categoria = '';
     this.prioridad = '';

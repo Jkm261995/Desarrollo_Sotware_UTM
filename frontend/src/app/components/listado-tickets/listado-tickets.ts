@@ -1,11 +1,11 @@
-// ========================================================================= //
-// COMPONENTE: LISTADO-TICKETS.TS                                            //
-// Propósito: Definir la propiedad @Input() tickets para resolver el error   //
-//            NG8002 y emitir las acciones de interacción de la tabla.      //
-// ========================================================================= //
+// =========================================================================
+// COMPONENTE LISTADO DE TICKETS
+// Propósito: Mostrar la tabla de incidencias y emitir acciones de resolución/eliminación.
+// =========================================================================
 
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Ticket } from '../../app';
 
 @Component({
   selector: 'app-listado-tickets',
@@ -14,21 +14,23 @@ import { CommonModule } from '@angular/common';
   templateUrl: './listado-tickets.html',
   styleUrl: './listado-tickets.css'
 })
-export class ListadoTickets {
-  // CLAVE DEL ERROR NG8002: Esta línea declara la entrada que recibe [tickets]="tickets" desde app.html
-  @Input() tickets: any[] = [];
+export class ListadoTicketsComponent {
+  // Recibe la lista completa de tickets
+  @Input() tickets: Ticket[] = [];
 
-  // Emisores de eventos para avisar al componente padre cuando se presiona un botón
-  @Output() ticketResuelto = new EventEmitter<any>();
-  @Output() ticketEliminado = new EventEmitter<any>();
+  // Emite el ID del ticket para marcarlo como resuelto
+  @Output() ticketResuelto = new EventEmitter<number>();
 
-  // Método ejecutado al presionar el botón "Resolver"
-  onResolver(id: any) {
+  // Emite el ID del ticket para eliminarlo del listado
+  @Output() ticketEliminado = new EventEmitter<number>();
+
+  // Manejador del botón "Resolver"
+  onResolver(id: number): void {
     this.ticketResuelto.emit(id);
   }
 
-  // Método ejecutado al presionar el botón "Eliminar"
-  onEliminar(id: any) {
+  // Manejador del botón "Eliminar"
+  onEliminar(id: number): void {
     this.ticketEliminado.emit(id);
   }
 }
