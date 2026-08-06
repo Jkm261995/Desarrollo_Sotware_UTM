@@ -1,34 +1,14 @@
-<!-- ========================================================================= -->
-<!-- COMPONENTE: NAVEGACIÓN (Barra Superior / Header)                          -->
-<!-- Propósito: Proporcionar la estructura semántica de la cabecera del sistema  -->
-<!--            y los accesos directos a los módulos de la SPA.               -->
-<!-- ========================================================================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">
+      🛠️ Help Desk | Gestión de Incidentes
+    </a>
 
-<!-- Contenedor principal del header con clase para estilos de barra de navegación -->
-<header class="navbar-header">
-  
-  <!-- Contenedor interno para centrar y alinear los elementos con Flexbox -->
-  <div class="navbar-container">
-    
-    <!-- Bloque de Identidad / Marca del Sistema -->
-    <div class="brand">
-      <!-- Icono visual representativo del Help Desk -->
-      <span class="brand-icon">🛠️</span>
-      <!-- Titular principal de la aplicación -->
-      <span class="brand-title">Help Desk | Gestión de Incidentes</span>
-    </div>
-
-    <!-- Menú de Navegación principal -->
-    <nav class="nav-links">
-      <!-- Botón/Enlace al Dashboard de métricas -->
-      <a class="nav-btn active">📊 Dashboard</a>
-      
-      <!-- Botón/Enlace al Formulario de registro de ticket -->
-      <a class="nav-btn">📝 Nuevo Ticket</a>
-      
-      <!-- Botón/Enlace a la Lista de historial de incidentes -->
-      <a class="nav-btn">📋 Historial</a>
-    </nav>
-    
+    <!-- Botón conmutador de Modo Nocturno -->
+    <button 
+      class="btn btn-outline-light btn-sm ms-auto fw-bold" 
+      (click)="toggleModoOscuro()">
+      {{ esModoOscuro ? '☀️ Modo Claro' : '🌙 Modo Nocturno' }}
+    </button>
   </div>
-</header>
+</nav>

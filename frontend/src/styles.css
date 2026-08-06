@@ -1,1 +1,44 @@
 /* You can add global styles to this file, and also import other style files */
+/* ========================================================================= */
+/* ESTILOS MODO NOCTURNO (AZUL OSCURO)                                      */
+/* ========================================================================= */
+
+/* Fondo general y texto de la página */
+body.dark-mode {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* Tarjetas (Dashboard, Formulario, Historial) */
+body.dark-mode .card {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+/* Campos del Formulario (Inputs, Selects, Textarea) */
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+body.dark-mode .form-control::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Encabezados y Filas de la Tabla */
+body.dark-mode .table {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .table-light {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
