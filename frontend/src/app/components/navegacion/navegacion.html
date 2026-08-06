@@ -1,25 +1,18 @@
-<!-- ======================================================================= -->
-<!-- PLANTILLA HTML: NAVEGACIÓN PRINCIPAL                                    -->
-<!-- Propósito: Incluye título, accesos directos y botón de modo oscuro.     -->
-<!-- ======================================================================= -->
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 shadow-sm fixed-top">
   <div class="container-fluid">
-    <!-- Título / Logo -->
-    <a class="navbar-brand fw-bold" href="#">
+    <!-- Logotipo / Título -->
+    <a class="navbar-brand fw-bold" href="#dashboard">
       🛠️ Help Desk | Gestión de Incidentes
     </a>
 
-    <!-- Enlaces de navegación y Conmutador de Tema -->
+    <!-- Enlaces de Navegación y Conmutador de Tema -->
     <div class="d-flex align-items-center gap-2 ms-auto">
-      <a href="#" class="btn btn-sm btn-outline-light">📊 Dashboard</a>
-      <a href="#" class="btn btn-sm btn-outline-light">📝 Nuevo Ticket</a>
-      <a href="#" class="btn btn-sm btn-outline-light">📋 Historial</a>
+      <a href="#dashboard" class="btn btn-sm btn-outline-light">📊 Dashboard</a>
+      <a href="#formulario" class="btn btn-sm btn-outline-light">📝 Nuevo Ticket</a>
+      <a href="#historial" class="btn btn-sm btn-outline-light">📋 Historial</a>
 
-      <!-- Separador visual -->
       <span class="text-secondary mx-1">|</span>
 
-      <!-- Botón de Modo Oscuro -->
       <button 
         class="btn btn-sm btn-warning fw-bold" 
         (click)="toggleModoOscuro()">

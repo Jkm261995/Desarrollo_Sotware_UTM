@@ -1,29 +1,22 @@
-<!-- ======================================================================= -->
-<!-- PLANTILLA PRINCIPAL: APP.HTML                                           -->
-<!-- Propósito: Pasar las métricas calculadas al Dashboard y enlazar eventos -->
-<!--            de creación, resolución y eliminación de tickets.             -->
-<!-- ======================================================================= -->
-
-<!-- Barra superior de navegación -->
 <app-navegacion></app-navegacion>
 
-<main class="container my-4">
-  <!-- Componente Dashboard: Recibe las métricas mediante la sintaxis de corchetes [propiedad] -->
-  <app-dashboard 
-    [total]="totalTickets" 
-    [pendientes]="pendientes" 
-    [resueltos]="resueltos">
-  </app-dashboard>
+<div class="container mt-5 pt-4">
+  <!-- Sección Dashboard -->
+  <section id="dashboard" class="mb-4">
+    <app-resumen-metricas [tickets]="tickets"></app-resumen-metricas>
+  </section>
 
-  <!-- Componente Formulario: Escucha la creación de un nuevo incidente con (ticketCreado) -->
-  <app-registro-incidentes 
-    (ticketCreado)="agregarTicket($event)">
-  </app-registro-incidentes>
+  <!-- Sección Formulario -->
+  <section id="formulario" class="mb-4">
+    <app-formulario-ticket (ticketCreado)="agregarTicket($event)"></app-formulario-ticket>
+  </section>
 
-  <!-- Componente Historial: Recibe la lista de tickets y captura acciones de resolver y eliminar -->
-  <app-listado-tickets 
-    [tickets]="tickets"
-    (ticketResuelto)="resolverTicket($event)"
-    (ticketEliminado)="eliminarTicket($event)">
-  </app-listado-tickets>
-</main>
+  <!-- Sección Historial -->
+  <section id="historial" class="mb-4">
+    <app-listado-tickets 
+      [tickets]="tickets"
+      (ticketResuelto)="resolverTicket($event)"
+      (ticketEliminado)="eliminarTicket($event)">
+    </app-listado-tickets>
+  </section>
+</div>

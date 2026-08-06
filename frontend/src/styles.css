@@ -1,37 +1,35 @@
 /* ========================================================================= */
-/* ESTILOS MODO NOCTURNO (CORRECCIÓN COMPLETA DE CONTRASTE Y TEXTOS)        */
+/* NAVEGACIÓN Y MODO OSCURO (CORRECCIÓN TOTAL DE CONTRASTE Y DESPLAZAMIENTO)  */
 /* ========================================================================= */
 
-/* Fondo general y texto primario */
+/* Desplazamiento suave para la navegación interna por ID */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fondo general y texto base */
 body.dark-mode {
   background-color: #0f172a !important;
   color: #f8fafc !important;
 }
 
-/* Tarjetas principales */
+/* Tarjetas contenedoras */
 body.dark-mode .card {
   background-color: #1e293b !important;
   color: #f8fafc !important;
   border-color: #334155 !important;
 }
 
-/* Corregir subtítulos de tarjetas y etiquetas (Total Tickets, Pendientes, labels) */
-body.dark-mode .card h5,
-body.dark-mode .card h6,
-body.dark-mode .card label,
-body.dark-mode .card small,
+/* Forzar color de texto claro en etiquetas, textos pequeños y descripciones */
+body.dark-mode label,
+body.dark-mode small,
+body.dark-mode h5,
+body.dark-mode h6,
 body.dark-mode .text-muted {
-  color: #cbd5e1 !important; /* Gris claro de alto contraste */
+  color: #cbd5e1 !important;
 }
 
-/* Números grandes de las métricas */
-body.dark-mode .card h2,
-body.dark-mode .card h3,
-body.dark-mode .card .display-6 {
-  color: #ffffff !important;
-}
-
-/* Inputs, Selects y Textareas del Formulario */
+/* Inputs, Selects y Textareas */
 body.dark-mode .form-control,
 body.dark-mode .form-select {
   background-color: #0f172a !important;
@@ -39,33 +37,31 @@ body.dark-mode .form-select {
   border-color: #475569 !important;
 }
 
-/* Texto interno de las opciones desplegables */
-body.dark-mode select option {
+/* CORRECCIÓN CRÍTICA DE LA TABLA EN MODO OSCURO */
+body.dark-mode .table {
+  --bs-table-bg: transparent !important;
+  --bs-table-color: #f8fafc !important;
+  color: #f8fafc !important;
+}
+
+body.dark-mode .table tr,
+body.dark-mode .table td,
+body.dark-mode .table th {
   background-color: #1e293b !important;
   color: #f8fafc !important;
+  border-color: #334155 !important;
 }
 
-body.dark-mode .form-control::placeholder {
-  color: #64748b !important;
+body.dark-mode .table td div {
+  color: #ffffff !important; /* Título visible */
 }
 
-/* Encabezados y Filas de la Tabla */
-body.dark-mode .table {
-  color: #f8fafc !important;
+body.dark-mode .table td small {
+  color: #94a3b8 !important; /* Descripción legible */
 }
 
 body.dark-mode .table-light,
 body.dark-mode .table thead th {
-  background-color: #334155 !important;
-  color: #ffffff !important;
-  border-color: #475569 !important;
-}
-
-body.dark-mode .table tbody tr td {
-  border-color: #334155 !important;
-  color: #f1f5f9 !important;
-}
-
-body.dark-mode .table-hover tbody tr:hover {
-  background-color: #334155 !important;
+  background-color: #0f172a !important;
+  color: #38bdf8 !important; /* Azul cyan para los encabezados */
 }
