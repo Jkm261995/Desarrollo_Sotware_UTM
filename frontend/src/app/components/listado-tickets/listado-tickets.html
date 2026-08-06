@@ -8,8 +8,8 @@
   <h5 class="fw-bold mb-3">📋 Historial e Incidentes Registrados</h5>
 
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
-      <thead class="table-light">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
         <tr>
           <th>ID</th>
           <th>TÍTULO</th>
@@ -29,7 +29,7 @@
           <!-- Título y Descripción -->
           <td>
             <div class="fw-bold">{{ item.titulo }}</div>
-            <small class="text-muted d-block">{{ item.descripcion }}</small>
+            <small class="opacity-75 d-block">{{ item.descripcion }}</small>
           </td>
 
           <!-- Badge de Categoría -->
@@ -65,12 +65,14 @@
           <!-- Botones de Acción: Resolver y Eliminar -->
           <td class="text-center">
             <button 
+              type="button"
               class="btn btn-sm btn-outline-success me-1" 
               (click)="onResolver(item.id)"
               [disabled]="item.estado === 'Resuelto'">
               ✅ Resolver
             </button>
             <button 
+              type="button"
               class="btn btn-sm btn-outline-danger" 
               (click)="onEliminar(item.id)">
               🗑️ Eliminar
@@ -79,9 +81,9 @@
 
         </tr>
 
-        <!-- Mensaje de tabla vacía si no existen tickets -->
-        <tr *ngIf="tickets.length === 0">
-          <td colspan="6" class="text-center text-muted py-3">
+        <!-- Mensaje de tabla vacía si no existen tickets o el arreglo no ha cargado -->
+        <tr *ngIf="!tickets || tickets.length === 0">
+          <td colspan="6" class="text-center opacity-75 py-3">
             No hay incidentes registrados actualmente.
           </td>
         </tr>

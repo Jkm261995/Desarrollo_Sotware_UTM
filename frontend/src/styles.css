@@ -1,30 +1,35 @@
 /* ========================================================================= */
-/* CORRECCIÓN FORZADA DE TABLA EN MODO OSCURO (BOOTSTRAP 5 OVERRIDE)          */
+/* CORRECCIÓN ABSOLUTA PARA LA TABLA EN MODO OSCURO                         */
 /* ========================================================================= */
 
-/* Sobreescribe las celdas y filas directas de Bootstrap */
+/* Forzar fondo azul oscuro y texto claro en CADA elemento de la tabla */
 body.dark-mode .table,
-body.dark-mode .table > :not(caption) > * > * {
+body.dark-mode .table *,
+body.dark-mode .table tr,
+body.dark-mode .table td,
+body.dark-mode .table th {
   background-color: #1e293b !important;
-  color: #f8fafc !important;
+  color: #ffffff !important;
   border-color: #334155 !important;
 }
 
-/* Color de texto para ID, Título y Texto base */
+/* Títulos y textos principales dentro de las celdas */
 body.dark-mode .table td,
 body.dark-mode .table td div,
-body.dark-mode .table td span:not(.badge) {
+body.dark-mode .table td span,
+body.dark-mode .table td strong {
   color: #ffffff !important;
 }
 
-/* Color para la descripción del ticket */
-body.dark-mode .table td small {
+/* Descripciones secundarias en texto pequeño */
+body.dark-mode .table td small,
+body.dark-mode .table td .text-muted {
   color: #cbd5e1 !important;
 }
 
-/* Encabezados de la tabla */
+/* Encabezado superior de la tabla */
+body.dark-mode .table thead,
 body.dark-mode .table thead th {
   background-color: #0f172a !important;
-  color: #38bdf8 !important; /* Azul cyan claro para los títulos */
-  border-color: #334155 !important;
+  color: #38bdf8 !important; /* Azul cyan claro */
 }
