@@ -1,22 +1,29 @@
-<!-- ========================================================================= -->
-<!-- COMPONENTE RAÍZ: APP.COMPONENT.HTML                                      -->
-<!-- Propósito: Ensamblar y renderizar de forma secuencial todos los           -->
-<!--            componentes de la SPA para estructurar la interfaz completa.    -->
-<!-- ========================================================================= -->
+<!-- ======================================================================= -->
+<!-- PLANTILLA PRINCIPAL: APP.HTML                                           -->
+<!-- Propósito: Pasar las métricas calculadas al Dashboard y enlazar eventos -->
+<!--            de creación, resolución y eliminación de tickets.             -->
+<!-- ======================================================================= -->
 
-<!-- 1. Cabecera / Barra de Navegación superior -->
+<!-- Barra superior de navegación -->
 <app-navegacion></app-navegacion>
 
-<!-- Contenedor principal de las vistas operativas -->
-<main class="main-content">
-  
-  <!-- 2. Panel de Métricas e Indicadores de Resumen -->
-  <app-dashboard></app-dashboard>
+<main class="container my-4">
+  <!-- Componente Dashboard: Recibe las métricas mediante la sintaxis de corchetes [propiedad] -->
+  <app-dashboard 
+    [total]="totalTickets" 
+    [pendientes]="pendientes" 
+    [resueltos]="resueltos">
+  </app-dashboard>
 
-  <!-- 3. Formulario para la Creación de Nuevos Incidentes -->
-  <app-registro-incidentes></app-registro-incidentes>
+  <!-- Componente Formulario: Escucha la creación de un nuevo incidente con (ticketCreado) -->
+  <app-registro-incidentes 
+    (ticketCreado)="agregarTicket($event)">
+  </app-registro-incidentes>
 
-  <!-- 4. Tabla Interactiva con el Historial de Tickets -->
-  <app-listado-tickets></app-listado-tickets>
-
+  <!-- Componente Historial: Recibe la lista de tickets y captura acciones de resolver y eliminar -->
+  <app-listado-tickets 
+    [tickets]="tickets"
+    (ticketResuelto)="resolverTicket($event)"
+    (ticketEliminado)="eliminarTicket($event)">
+  </app-listado-tickets>
 </main>

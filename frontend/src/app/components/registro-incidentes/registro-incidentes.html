@@ -1,70 +1,62 @@
-<!-- ========================================================================= -->
-<!-- COMPONENTE: REGISTRO DE INCIDENTES (Formulario de Creación de Tickets)   -->
-<!-- Propósito: Capturar las variables enviadas por el usuario para           -->
-<!--            estructurar el nuevo registro de incidente (Ticket).           -->
-<!-- ========================================================================= -->
+<!-- ======================================================================= -->
+<!-- PLANTILLA HTML: REGISTRO-INCIDENTES.HTML                                -->
+<!-- Propósito: Capturar inputs de usuario mediante [(ngModel)] y prevenir    -->
+<!--            el submit nativo vía (ngSubmit).                            -->
+<!-- ======================================================================= -->
 
-<section class="form-container">
-  <div class="form-card">
-    <h2 class="form-title">📝 Registrar Nuevo Incidente</h2>
+<div class="card p-4 shadow-sm my-4">
+  <h5 class="fw-bold mb-3">📝 Registrar Nuevo Incidente</h5>
+  
+  <!-- (ngSubmit): Evita que el botón procese una petición GET que agregue '?titulo=...' a la URL -->
+  <form (ngSubmit)="guardarIncidente($event)">
     
-    <!-- Formulario principal con prevención de recarga nativa -->
-    <form class="ticket-form">
-      
-      <!-- Campo 1: Título o Asunto del Incidente -->
-      <div class="form-group">
-        <label for="titulo">Título del Incidente:</label>
-        <input 
-          type="text" 
-          id="titulo" 
-          name="titulo" 
-          class="form-control" 
-          placeholder="Ej: Falla en conexión a la red local" 
-          required 
-        />
-      </div>
+    <!-- Campo: Título -->
+    <div class="mb-3">
+      <label class="form-label fw-bold">Título del Incidente:</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        placeholder="Ej: Falla en conexión a la red local" 
+        [(ngModel)]="titulo" 
+        name="titulo" 
+        required>
+    </div>
 
-      <!-- Campo 2: Categoría del Problema -->
-      <div class="form-group">
-        <label for="categoria">Categoría:</label>
-        <select id="categoria" name="categoria" class="form-control" required>
-          <option value="" disabled selected>Seleccione una categoría</option>
-          <option value="Redes">🌐 Redes y Conectividad</option>
-          <option value="Hardware">💻 Hardware y Equipos</option>
-          <option value="Software">💿 Software y Sistemas</option>
-          <option value="Acceso">🔑 Accesos y Permisos</option>
-        </select>
-      </div>
+    <!-- Campo: Categoría -->
+    <div class="mb-3">
+      <label class="form-label fw-bold">Categoría:</label>
+      <select class="form-select" [(ngModel)]="categoria" name="categoria" required>
+        <option value="" disabled selected>Seleccione una categoría</option>
+        <option value="Redes">Redes</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+      </select>
+    </div>
 
-      <!-- Campo 3: Nivel de Prioridad -->
-      <div class="form-group">
-        <label for="prioridad">Prioridad:</label>
-        <select id="prioridad" name="prioridad" class="form-control" required>
-          <option value="" disabled selected>Seleccione la prioridad</option>
-          <option value="Baja">🟢 Baja</option>
-          <option value="Media">🟡 Media</option>
-          <option value="Alta">🔴 Alta</option>
-        </select>
-      </div>
+    <!-- Campo: Prioridad -->
+    <div class="mb-3">
+      <label class="form-label fw-bold">Prioridad:</label>
+      <select class="form-select" [(ngModel)]="prioridad" name="prioridad" required>
+        <option value="" disabled selected>Seleccione la prioridad</option>
+        <option value="Baja">Baja</option>
+        <option value="Media">Media</option>
+        <option value="Alta">Alta</option>
+      </select>
+    </div>
 
-      <!-- Campo 4: Descripción Detallada del Incidente -->
-      <div class="form-group">
-        <label for="descripcion">Descripción Detallada:</label>
-        <textarea 
-          id="descripcion" 
-          name="descripcion" 
-          rows="4" 
-          class="form-control" 
-          placeholder="Explique detalladamente el problema detectado..." 
-          required>
-        </textarea>
-      </div>
+    <!-- Campo: Descripción -->
+    <div class="mb-3">
+      <label class="form-label fw-bold">Descripción Detallada:</label>
+      <textarea 
+        class="form-control" 
+        rows="3" 
+        [(ngModel)]="descripcion" 
+        name="descripcion"></textarea>
+    </div>
 
-      <!-- Botón de Envío del Formulario -->
-      <button type="submit" class="btn-submit">
-        🚀 Registrar Incidente
-      </button>
-
-    </form>
-  </div>
-</section>
+    <!-- Botón de Envío -->
+    <button type="submit" class="btn btn-primary w-100 fw-bold">
+      📌 Registrar Incidente
+    </button>
+  </form>
+</div>

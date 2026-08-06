@@ -1,43 +1,49 @@
-<!-- ========================================================================= -->
-<!-- COMPONENTE: DASHBOARD (Panel de Métricas)                                 -->
-<!-- Propósito: Mostrar un resumen visual cuantitativo del estado de los       -->
-<!--            incidentes registrados en la base de datos.                    -->
-<!-- ========================================================================= -->
+<!-- ======================================================================= -->
+<!-- PLANTILLA HTML: DASHBOARD.HTML                                          -->
+<!-- Propósito: Muestra el total de tickets e indicadores mediante la         -->
+<!--            interpolación de variables dinámicas de Angular {{ }}.       -->
+<!-- ======================================================================= -->
 
-<section class="dashboard-container">
-  <!-- Título principal del módulo de métricas -->
-  <h2 class="dashboard-title">📊 Resumen de Métricas</h2>
-
-  <!-- Rejilla contenedora para las tarjetas de contadores -->
-  <div class="metrics-grid">
-
-    <!-- Tarjeta 1: Total de Tickets -->
-    <div class="metric-card card-total">
-      <div class="card-icon">📁</div>
-      <div class="card-info">
-        <h3>Total Tickets</h3>
-        <!-- Valor dinámico que posteriormente conectaremos con la API -->
-        <p class="metric-value">0</p>
+<div class="row g-3 mb-4">
+  <!-- Tarjeta 1: Total General -->
+  <div class="col-md-4">
+    <div class="card p-3 border-start border-primary border-4 shadow-sm">
+      <div class="d-flex align-items-center">
+        <span class="fs-1 me-3">📁</span>
+        <div>
+          <small class="text-muted fw-bold text-uppercase d-block">Total Tickets</small>
+          <!-- Interpolación: Imprime en tiempo real la variable recibida por @Input() -->
+          <span class="fs-3 fw-bold">{{ total }}</span>
+        </div>
       </div>
     </div>
-
-    <!-- Tarjeta 2: Tickets Pendientes / Abiertos -->
-    <div class="metric-card card-pending">
-      <div class="card-icon">⏳</div>
-      <div class="card-info">
-        <h3>Pendientes</h3>
-        <p class="metric-value">0</p>
-      </div>
-    </div>
-
-    <!-- Tarjeta 3: Tickets Resueltos / Cerrados -->
-    <div class="metric-card card-resolved">
-      <div class="card-icon">✅</div>
-      <div class="card-info">
-        <h3>Resueltos</h3>
-        <p class="metric-value">0</p>
-      </div>
-    </div>
-
   </div>
-</section>
+
+  <!-- Tarjeta 2: Pendientes -->
+  <div class="col-md-4">
+    <div class="card p-3 border-start border-warning border-4 shadow-sm">
+      <div class="d-flex align-items-center">
+        <span class="fs-1 me-3">⏳</span>
+        <div>
+          <small class="text-muted fw-bold text-uppercase d-block">Pendientes</small>
+          <!-- Interpolación: Imprime la cantidad acumulada de tickets pendientes -->
+          <span class="fs-3 fw-bold">{{ pendientes }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tarjeta 3: Resueltos -->
+  <div class="col-md-4">
+    <div class="card p-3 border-start border-success border-4 shadow-sm">
+      <div class="d-flex align-items-center">
+        <span class="fs-1 me-3">✅</span>
+        <div>
+          <small class="text-muted fw-bold text-uppercase d-block">Resueltos</small>
+          <!-- Interpolación: Imprime la cantidad acumulada de tickets resueltos -->
+          <span class="fs-3 fw-bold">{{ resueltos }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
