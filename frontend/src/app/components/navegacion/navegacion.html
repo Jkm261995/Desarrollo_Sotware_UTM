@@ -1,14 +1,30 @@
+<!-- ======================================================================= -->
+<!-- PLANTILLA HTML: NAVEGACIÓN PRINCIPAL                                    -->
+<!-- Propósito: Incluye título, accesos directos y botón de modo oscuro.     -->
+<!-- ======================================================================= -->
+
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 shadow-sm">
   <div class="container-fluid">
+    <!-- Título / Logo -->
     <a class="navbar-brand fw-bold" href="#">
       🛠️ Help Desk | Gestión de Incidentes
     </a>
 
-    <!-- Botón conmutador de Modo Nocturno -->
-    <button 
-      class="btn btn-outline-light btn-sm ms-auto fw-bold" 
-      (click)="toggleModoOscuro()">
-      {{ esModoOscuro ? '☀️ Modo Claro' : '🌙 Modo Nocturno' }}
-    </button>
+    <!-- Enlaces de navegación y Conmutador de Tema -->
+    <div class="d-flex align-items-center gap-2 ms-auto">
+      <a href="#" class="btn btn-sm btn-outline-light">📊 Dashboard</a>
+      <a href="#" class="btn btn-sm btn-outline-light">📝 Nuevo Ticket</a>
+      <a href="#" class="btn btn-sm btn-outline-light">📋 Historial</a>
+
+      <!-- Separador visual -->
+      <span class="text-secondary mx-1">|</span>
+
+      <!-- Botón de Modo Oscuro -->
+      <button 
+        class="btn btn-sm btn-warning fw-bold" 
+        (click)="toggleModoOscuro()">
+        {{ esModoOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro' }}
+      </button>
+    </div>
   </div>
 </nav>
