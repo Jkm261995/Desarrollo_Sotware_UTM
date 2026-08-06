@@ -1,52 +1,91 @@
-<!-- ========================================================================= -->
-<!-- COMPONENTE: LISTADO DE TICKETS (Tabla CRUD de Incidentes)                 -->
-<!-- Propósito: Presentar los registros de la base de datos en formato de      -->
-<!--            tabla interactiva con botones para cambiar estado o eliminar.  -->
-<!-- ========================================================================= -->
+<!-- ======================================================================= -->
+<!-- PLANTILLA HTML: LISTADO DE TICKETS (HISTORIAL REVOLVENTE)               -->
+<!-- Propósito: Iterar dinámicamente la lista de tickets recibida mediante    -->
+<!--            la directiva *ngFor para renderizar cada elemento en la tabla.-->
+<!-- ======================================================================= -->
 
-<section class="table-container">
-  <div class="table-card">
-    <div class="table-header">
-      <h2 class="table-title">📋 Historial e Incidentes Registrados</h2>
-    </div>
+<div class="card p-4 shadow-sm my-4">
+  <h5 class="fw-bold mb-3">📋 Historial e Incidentes Registrados</h5>
 
-    <!-- Contenedor con scroll horizontal automático para dispositivos móviles -->
-    <div class="responsive-table-wrapper">
-      <table class="tickets-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Título</th>
-            <th>Categoría</th>
-            <th>Prioridad</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- Fila de ejemplo / Maqueta base (Luego se iterará dinámicamente) -->
-          <tr>
-            <td class="col-id">#1</td>
-            <td class="col-title">
-              <strong>Falla de red en piso 2</strong>
-              <small class="ticket-desc">Los equipos no obtienen dirección IP automática</small>
-            </td>
-            <td><span class="badge badge-category">Redes</span></td>
-            <td><span class="badge badge-priority-high">🔴 Alta</span></td>
-            <td><span class="badge badge-status-open">Abierto</span></td>
-            <td class="col-actions">
-              <!-- Botón para cambiar estado (PUT) -->
-              <button class="btn-action btn-resolve" title="Marcar como Resuelto">
-                ✅ Resolver
-              </button>
-              <!-- Botón para eliminar (DELETE) -->
-              <button class="btn-action btn-delete" title="Eliminar Incidente">
-                🗑️ Eliminar
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>TÍTULO</th>
+          <th>CATEGORÍA</th>
+          <th>PRIORIDAD</th>
+          <th>ESTADO</th>
+          <th class="text-center">ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- *ngFor: Recorre el arreglo 'tickets' de TypeScript e imprime una fila por cada ticket -->
+        <tr *ngFor="let item of tickets">
+          
+          <!-- ID del ticket -->
+          <td class="fw-bold">#{{ item.id }}</td>
+
+          <!-- Título y Descripción -->
+          <td>
+            <div class="fw-bold">{{ item.titulo }}</div>
+            <small class="text-muted d-block">{{ item.descripcion }}</small>
+          </td>
+
+          <!-- Badge de Categoría -->
+          <td>
+            <span class="badge bg-secondary">{{ item.categoria }}</span>
+          </td>
+
+          <!-- Badge de Prioridad con colores condicionales -->
+          <td>
+            <span 
+              class="badge" 
+              [ngClass]="{
+                'bg-danger': item.prioridad === 'Alta',
+                'bg-warning text-dark': item.prioridad === 'Media',
+                'bg-info text-dark': item.prioridad === 'Baja'
+              }">
+              {{ item.prioridad }}
+            </span>
+          </td>
+
+          <!-- Badge de Estado (Pendiente / Resuelto) -->
+          <td>
+            <span 
+              class="badge" 
+              [ngClass]="{
+                'bg-warning text-dark': item.estado === 'Pendiente' || item.estado === 'Abierto',
+                'bg-success': item.estado === 'Resuelto'
+              }">
+              {{ item.estado }}
+            </span>
+          </td>
+
+          <!-- Botones de Acción: Resolver y Eliminar -->
+          <td class="text-center">
+            <button 
+              class="btn btn-sm btn-outline-success me-1" 
+              (click)="onResolver(item.id)"
+              [disabled]="item.estado === 'Resuelto'">
+              ✅ Resolver
+            </button>
+            <button 
+              class="btn btn-sm btn-outline-danger" 
+              (click)="onEliminar(item.id)">
+              🗑️ Eliminar
+            </button>
+          </td>
+
+        </tr>
+
+        <!-- Mensaje de tabla vacía si no existen tickets -->
+        <tr *ngIf="tickets.length === 0">
+          <td colspan="6" class="text-center text-muted py-3">
+            No hay incidentes registrados actualmente.
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-</section>
+</div>
