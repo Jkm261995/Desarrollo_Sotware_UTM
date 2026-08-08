@@ -1,16 +1,17 @@
-<!-- ======================================================================= -->
-<!-- PLANTILLA HTML: REGISTRO-INCIDENTES.HTML                                -->
-<!-- Propósito: Capturar inputs de usuario mediante [(ngModel)] y prevenir    -->
-<!--            el submit nativo vía (ngSubmit).                            -->
-<!-- ======================================================================= -->
+<!-- ========================================================================= -->
+<!-- PLANTILLA REGISTRO DE INCIDENTES (REGISTRO INCIDENTES HTML) -->
+<!-- Explicación para el video: Formulario reactivo basado en plantillas. -->
+<!-- Usa (ngSubmit) para capturar el envío y prevenimos la recarga de página, -->
+<!-- mientras que [(ngModel)] realiza la vinculación bidireccional de datos. -->
+<!-- ========================================================================= -->
 
 <div class="card p-4 shadow-sm my-4">
   <h5 class="fw-bold mb-3">📝 Registrar Nuevo Incidente</h5>
-  
-  <!-- (ngSubmit): Evita que el botón procese una petición GET que agregue '?titulo=...' a la URL -->
+
+  <!-- Formulario Angular: (ngSubmit) intercepta el botón 'submit' -->
   <form (ngSubmit)="guardarIncidente($event)">
-    
-    <!-- Campo: Título -->
+
+    <!-- CAMPO 1: TÍTULO -->
     <div class="mb-3">
       <label class="form-label fw-bold">Título del Incidente:</label>
       <input 
@@ -22,39 +23,41 @@
         required>
     </div>
 
-    <!-- Campo: Categoría -->
+    <!-- CAMPO 2: CATEGORÍA -->
     <div class="mb-3">
       <label class="form-label fw-bold">Categoría:</label>
       <select class="form-select" [(ngModel)]="categoria" name="categoria" required>
-        <option value="" disabled selected>Seleccione una categoría</option>
+        <option value="" disabled>Seleccione una categoría</option>
         <option value="Redes">Redes</option>
         <option value="Hardware">Hardware</option>
         <option value="Software">Software</option>
       </select>
     </div>
 
-    <!-- Campo: Prioridad -->
+    <!-- CAMPO 3: PRIORIDAD -->
     <div class="mb-3">
       <label class="form-label fw-bold">Prioridad:</label>
       <select class="form-select" [(ngModel)]="prioridad" name="prioridad" required>
-        <option value="" disabled selected>Seleccione la prioridad</option>
+        <option value="" disabled>Seleccione la prioridad</option>
         <option value="Baja">Baja</option>
         <option value="Media">Media</option>
         <option value="Alta">Alta</option>
       </select>
     </div>
 
-    <!-- Campo: Descripción -->
+    <!-- CAMPO 4: DESCRIPCIÓN DETALLADA -->
     <div class="mb-3">
       <label class="form-label fw-bold">Descripción Detallada:</label>
       <textarea 
         class="form-control" 
         rows="3" 
+        placeholder="Escriba los detalles de la incidencia..."
         [(ngModel)]="descripcion" 
-        name="descripcion"></textarea>
+        name="descripcion"
+        required></textarea>
     </div>
 
-    <!-- Botón de Envío -->
+    <!-- BOTÓN DE ACCIÓN -->
     <button type="submit" class="btn btn-primary w-100 fw-bold">
       📌 Registrar Incidente
     </button>

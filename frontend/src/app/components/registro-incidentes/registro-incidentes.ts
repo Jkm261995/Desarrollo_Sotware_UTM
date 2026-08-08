@@ -1,7 +1,7 @@
 // =========================================================================
 // COMPONENTE REGISTRO DE INCIDENTES (REGISTRO INCIDENTES COMPONENT)
-// Explicación para el video: Captura los datos ingresados por el usuario mediante
-// Two-Way Data Binding ([(ngModel)]) y emite el nuevo objeto Ticket al padre.
+// Explicación para el video: Procesa la entrada del usuario, valida que los
+// campos no estén vacíos y notifica al componente padre (App) mediante @Output.
 // =========================================================================
 
 import { Component, Output, EventEmitter } from '@angular/core';
@@ -18,35 +18,32 @@ import { Ticket } from '../../app';
 })
 export class RegistroIncidentesComponent {
 
-  // Notifica al componente App sobre los datos del nuevo ticket registrado
+  // Evento de salida para enviar la información del nuevo ticket hacia el App Component
   @Output() ticketCreado = new EventEmitter<Omit<Ticket, 'id' | 'estado'>>();
 
-  // Variables de estado vinculadas a los campos <input>, <select> y <textarea>
+  // Propiedades vinculadas a la vista mediante [(ngModel)]
   titulo: string = '';
   categoria: string = '';
   prioridad: string = '';
   descripcion: string = '';
 
-  // =========================================================================
-  // MÉTODOS DE PROCESAMIENTO Y VALIDACIÓN
-  // Explicación: Resuelve el llamado (ngSubmit)="guardarIncidente($event)" de la plantilla.
-  // =========================================================================
-
-  // Método puente invocado desde la plantilla (registro-incidentes.html)
+  // Método ejecutado por el evento (ngSubmit) del formulario
   guardarIncidente(event?: Event): void {
     if (event) {
-      event.preventDefault(); // Previene el comportamiento nativo de recargar la página
+      event.preventDefault(); // Detiene el comportamiento nativo de recarga web
     }
     this.onSubmit();
   }
 
-  // Procesa el formulario, valida que ningún campo quede vacío y emite el objeto
+  // Validación y envío del formulario
   onSubmit(): void {
-    if (!this.titulo || !this.categoria || !this.prioridad || !this.descripcion) {
+    // Validar si algún campo clave está vacío
+    if (!this.titulo.trim() || !this.categoria || !this.prioridad || !this.descripcion.trim()) {
+      alert('Por favor, completa todos los campos requeridos.');
       return;
     }
 
-    // Emisión del payload con los datos capturados
+    // Emite el objeto con los datos capturados al componente padre
     this.ticketCreado.emit({
       titulo: this.titulo,
       categoria: this.categoria,
@@ -54,7 +51,10 @@ export class RegistroIncidentesComponent {
       descripcion: this.descripcion
     });
 
-    // Limpieza de los campos del formulario
+    // Notificación de éxito para confirmación del usuario
+    alert('¡Incidente registrado con éxito!');
+
+    // Limpieza de campos del formulario
     this.titulo = '';
     this.categoria = '';
     this.prioridad = '';
