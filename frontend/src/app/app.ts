@@ -1,18 +1,18 @@
 // =========================================================================
 // COMPONENTE PRINCIPAL (APP COMPONENT)
-// Propósito: Administrar el estado global, integrar componentes y estructurar el modelo.
+// Explicación para el video: Administra el estado global, sincroniza los datos 
+// mediante peticiones HTTP (GET/POST) hacia el Backend/Supabase y gestiona el tema.
 // =========================================================================
 
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClientModule, HttpClient } from '@angular/common/http';
 
-// Importación directa de componentes hijos
 import { NavegacionComponent } from './components/navegacion/navegacion';
 import { DashboardComponent } from './components/dashboard/dashboard';
 import { RegistroIncidentesComponent } from './components/registro-incidentes/registro-incidentes';
 import { ListadoTicketsComponent } from './components/listado-tickets/listado-tickets';
 
-// Interfaz para la entidad Ticket (modelo compatible con la BD PostgreSQL)
 export interface Ticket {
   id: number;
   titulo: string;
@@ -27,6 +27,7 @@ export interface Ticket {
   standalone: true,
   imports: [
     CommonModule,
+    HttpClientModule, // Habilita la comunicación HTTP con la API / Backend
     NavegacionComponent,
     DashboardComponent,
     RegistroIncidentesComponent,
@@ -39,21 +40,38 @@ export class App implements OnInit {
   title = 'HelpDesk';
   esModoOscuro: boolean = true;
 
-  // Colección global de datos
+  // Colección global de datos reactiva
   tickets: Ticket[] = [];
 
-  // Ciclo de vida: Inicialización de la vista y aplicación del estilo base
+  // URL del servicio Backend conectado a Supabase/PostgreSQL
+  // (Reemplaza con la URL de tu API en Render/Railway si aplica)
+  private apiUrl = 'https://tu-backend-api.com/api/tickets'; 
+
+  constructor(private http: HttpClient) {}
+
   ngOnInit(): void {
     this.aplicarTema();
+    this.cargarTickets();
   }
 
-  // Cambia la variable de estado del tema
+  // Carga inicial de datos guardados en Supabase a través del Backend
+  cargarTickets(): void {
+    this.http.get<Ticket[]>(this.apiUrl).subscribe({
+      next: (datos) => {
+        this.tickets = datos;
+      },
+      error: (err) => {
+        console.warn('Backend no disponible, trabajando con estado local dinámico:', err);
+      }
+    });
+  }
+
+  // Alterna la variable de tema visual
   toggleModoOscuro(): void {
     this.esModoOscuro = !this.esModoOscuro;
     this.aplicarTema();
   }
 
-  // Agrega o remueve la clase CSS 'dark-mode' del elemento <body>
   aplicarTema(): void {
     if (this.esModoOscuro) {
       document.body.classList.add('dark-mode');
@@ -62,31 +80,54 @@ export class App implements OnInit {
     }
   }
 
-  // Crea un nuevo registro, calculando el ID numérico correspondiente
+  // Agrega un nuevo ticket y actualiza la vista y la BD
   agregarTicket(nuevoTicket: any): void {
     if (!nuevoTicket) return;
-    const id = this.tickets.length > 0 ? Math.max(...this.tickets.map(t => t.id)) + 1 : 1;
+
+    const idCalculado = this.tickets.length > 0 ? Math.max(...this.tickets.map(t => t.id)) + 1 : 1;
+
     const ticketCompleto: Ticket = {
-      id,
+      id: idCalculado,
       titulo: nuevoTicket.titulo || '',
       descripcion: nuevoTicket.descripcion || '',
       categoria: nuevoTicket.categoria || '',
       prioridad: nuevoTicket.prioridad || '',
       estado: 'Pendiente'
     };
-    this.tickets.push(ticketCompleto);
+
+    // 1. REACTIVIDAD INMEDIATA: Reasignar el arreglo desencadena la detección de cambios en Angular
+    this.tickets = [...this.tickets, ticketCompleto];
+
+    // 2. PERSISTENCIA EN BD: Envía el ticket por HTTP POST al backend conectado a Supabase
+    this.http.post<Ticket>(this.apiUrl, ticketCompleto).subscribe({
+      next: (respuesta) => {
+        console.log('Ticket guardado correctamente en Supabase/BD:', respuesta);
+      },
+      error: (err) => {
+        console.error('Error al guardar en la BD (se mantiene en la vista local):', err);
+      }
+    });
   }
 
-  // Actualiza el estado del ticket seleccionado a 'Resuelto'
+  // Cambia el estado a 'Resuelto' localmente y en BD
   resolverTicket(id: number): void {
     const ticket = this.tickets.find(t => t.id === id);
     if (ticket) {
       ticket.estado = 'Resuelto';
+      this.tickets = [...this.tickets]; // Notifica el cambio a la vista
+
+      this.http.put(`${this.apiUrl}/${id}`, { estado: 'Resuelto' }).subscribe({
+        error: (err) => console.error('Error actualizando ticket:', err)
+      });
     }
   }
 
-  // Elimina el ticket del arreglo global mediante filtrado
+  // Elimina un ticket localmente y en BD
   eliminarTicket(id: number): void {
     this.tickets = this.tickets.filter(t => t.id !== id);
+
+    this.http.delete(`${this.apiUrl}/${id}`).subscribe({
+      error: (err) => console.error('Error eliminando ticket:', err)
+    });
   }
 }
