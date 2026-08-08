@@ -1,17 +1,32 @@
+<!-- ========================================================================= -->
+<!-- VISTA PRINCIPAL (APP HTML) -->
+<!-- Explicación para el video: Este archivo define la estructura general de la  -->
+<!-- interfaz (Single Page Application). Integra los componentes mediante tags  -->
+<!-- personalizados y maneja el paso de datos entre el padre y sus hijos.       -->
+<!-- ========================================================================= -->
+
+<!-- Componente del encabezado y menú de navegación -->
 <app-navegacion></app-navegacion>
 
 <div class="container mt-5 pt-4">
-  <!-- Sección Dashboard -->
+
+  <!-- SECCIÓN 1: DASHBOARD / MÉTRICAS -->
+  <!-- Explicación: Renderiza las tarjetas informativas. Mediante Property Binding -->
+  <!-- [tickets]="tickets" le pasamos la lista global de datos al Dashboard. -->
   <section id="dashboard" class="mb-4">
-    <app-resumen-metricas [tickets]="tickets"></app-resumen-metricas>
+    <app-dashboard [tickets]="tickets"></app-dashboard>
   </section>
 
-  <!-- Sección Formulario -->
+  <!-- SECCIÓN 2: FORMULARIO DE REGISTRO DE INCIDENTES -->
+  <!-- Explicación: Captura nuevos tickets. Escucha el evento personalizado -->
+  <!-- (ticketCreado) del hijo y ejecuta el método agregarTicket() del padre. -->
   <section id="formulario" class="mb-4">
-    <app-formulario-ticket (ticketCreado)="agregarTicket($event)"></app-formulario-ticket>
+    <app-registro-incidentes (ticketCreado)="agregarTicket($event)"></app-registro-incidentes>
   </section>
 
-  <!-- Sección Historial -->
+  <!-- SECCIÓN 3: TABLA DE HISTORIAL / LISTADO -->
+  <!-- Explicación: Muestra el listado dinámico. Recibe los tickets y escucha -->
+  <!-- los eventos de resolver o eliminar para actualizar el estado global. -->
   <section id="historial" class="mb-4">
     <app-listado-tickets 
       [tickets]="tickets"
@@ -19,4 +34,5 @@
       (ticketEliminado)="eliminarTicket($event)">
     </app-listado-tickets>
   </section>
+
 </div>

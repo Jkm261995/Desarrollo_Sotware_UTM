@@ -63,11 +63,15 @@ export class App implements OnInit {
   }
 
   // Crea un nuevo registro, calculando el ID numérico correspondiente
-  agregarTicket(nuevoTicket: Omit<Ticket, 'id' | 'estado'>): void {
+  agregarTicket(nuevoTicket: any): void {
+    if (!nuevoTicket) return;
     const id = this.tickets.length > 0 ? Math.max(...this.tickets.map(t => t.id)) + 1 : 1;
     const ticketCompleto: Ticket = {
       id,
-      ...nuevoTicket,
+      titulo: nuevoTicket.titulo || '',
+      descripcion: nuevoTicket.descripcion || '',
+      categoria: nuevoTicket.categoria || '',
+      prioridad: nuevoTicket.prioridad || '',
       estado: 'Pendiente'
     };
     this.tickets.push(ticketCompleto);

@@ -1,6 +1,7 @@
 // =========================================================================
-// COMPONENTE REGISTRO DE INCIDENTES
-// Propósito: Capturar los datos del formulario y solicitar la creación del ticket.
+// COMPONENTE REGISTRO DE INCIDENTES (REGISTRO INCIDENTES COMPONENT)
+// Explicación para el video: Captura los datos ingresados por el usuario mediante
+// Two-Way Data Binding ([(ngModel)]) y emite el nuevo objeto Ticket al padre.
 // =========================================================================
 
 import { Component, Output, EventEmitter } from '@angular/core';
@@ -16,22 +17,36 @@ import { Ticket } from '../../app';
   styleUrl: './registro-incidentes.css'
 })
 export class RegistroIncidentesComponent {
-  // Notifica al componente padre los datos de la nueva incidencia
+
+  // Notifica al componente App sobre los datos del nuevo ticket registrado
   @Output() ticketCreado = new EventEmitter<Omit<Ticket, 'id' | 'estado'>>();
 
-  // Modelos de datos vinculados al HTML mediante [(ngModel)]
+  // Variables de estado vinculadas a los campos <input>, <select> y <textarea>
   titulo: string = '';
   categoria: string = '';
   prioridad: string = '';
   descripcion: string = '';
 
-  // Procesa el formulario, valida campos vacíos y emite el evento
+  // =========================================================================
+  // MÉTODOS DE PROCESAMIENTO Y VALIDACIÓN
+  // Explicación: Resuelve el llamado (ngSubmit)="guardarIncidente($event)" de la plantilla.
+  // =========================================================================
+
+  // Método puente invocado desde la plantilla (registro-incidentes.html)
+  guardarIncidente(event?: Event): void {
+    if (event) {
+      event.preventDefault(); // Previene el comportamiento nativo de recargar la página
+    }
+    this.onSubmit();
+  }
+
+  // Procesa el formulario, valida que ningún campo quede vacío y emite el objeto
   onSubmit(): void {
     if (!this.titulo || !this.categoria || !this.prioridad || !this.descripcion) {
       return;
     }
 
-    // Envío del payload con los datos ingresados
+    // Emisión del payload con los datos capturados
     this.ticketCreado.emit({
       titulo: this.titulo,
       categoria: this.categoria,
@@ -39,7 +54,7 @@ export class RegistroIncidentesComponent {
       descripcion: this.descripcion
     });
 
-    // Reinicia los campos del formulario tras la emisión
+    // Limpieza de los campos del formulario
     this.titulo = '';
     this.categoria = '';
     this.prioridad = '';
