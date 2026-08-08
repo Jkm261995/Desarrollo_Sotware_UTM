@@ -44,7 +44,7 @@ export class App implements OnInit {
   private supabaseUrl = 'https://sawmftdbliqyplgookpj.supabase.co/rest/v1/tickets';
   
   // Reemplaza el texto con tu clave Publishable Key que empieza por sb_publishable_...
-  private supabaseKey = 'sb_publishable_AQUI_TU_KEY_COPIADA';
+  private supabaseKey = 'sb_publishable_Tuy9oBmP1XHfzdjOi1GhGg_e0HiTnbh';
 
   // Opciones HTTP con las cabeceras requeridas por Supabase
   private get httpOptions() {
