@@ -1,12 +1,11 @@
 // =========================================================================
 // COMPONENTE PRINCIPAL (APP COMPONENT)
-// Explicación para el video: Administra el estado global, sincroniza los datos 
-// mediante peticiones HTTP (GET/POST) hacia el Backend/Supabase y gestiona el tema.
+// Conexión directa mediante HTTP REST a la base de datos PostgreSQL en Supabase
 // =========================================================================
 
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { HttpClientModule, HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { NavegacionComponent } from './components/navegacion/navegacion';
 import { DashboardComponent } from './components/dashboard/dashboard';
@@ -27,7 +26,7 @@ export interface Ticket {
   standalone: true,
   imports: [
     CommonModule,
-    HttpClientModule, // Habilita la comunicación HTTP con la API / Backend
+    HttpClientModule,
     NavegacionComponent,
     DashboardComponent,
     RegistroIncidentesComponent,
@@ -39,13 +38,25 @@ export interface Ticket {
 export class App implements OnInit {
   title = 'HelpDesk';
   esModoOscuro: boolean = true;
-
-  // Colección global de datos reactiva
   tickets: Ticket[] = [];
 
-  // URL del servicio Backend conectado a Supabase/PostgreSQL
-  // (Reemplaza con la URL de tu API en Render/Railway si aplica)
-  private apiUrl = 'https://tu-backend-api.com/api/tickets'; 
+  // URL REST de Supabase para la tabla 'tickets'
+  private supabaseUrl = 'https://sawmftdbliqyplgookpj.supabase.co/rest/v1/tickets';
+  
+  // Reemplaza el texto con tu clave Publishable Key que empieza por sb_publishable_...
+  private supabaseKey = 'sb_publishable_AQUI_TU_KEY_COPIADA';
+
+  // Opciones HTTP con las cabeceras requeridas por Supabase
+  private get httpOptions() {
+    return {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        'apikey': this.supabaseKey,
+        'Authorization': `Bearer ${this.supabaseKey}`,
+        'Prefer': 'return=representation'
+      })
+    };
+  }
 
   constructor(private http: HttpClient) {}
 
@@ -54,19 +65,18 @@ export class App implements OnInit {
     this.cargarTickets();
   }
 
-  // Carga inicial de datos guardados en Supabase a través del Backend
+  // Carga inicial de datos guardados directamente desde Supabase
   cargarTickets(): void {
-    this.http.get<Ticket[]>(this.apiUrl).subscribe({
+    this.http.get<Ticket[]>(`${this.supabaseUrl}?select=*`, this.httpOptions).subscribe({
       next: (datos) => {
         this.tickets = datos;
       },
       error: (err) => {
-        console.warn('Backend no disponible, trabajando con estado local dinámico:', err);
+        console.error('Error al consultar Supabase:', err);
       }
     });
   }
 
-  // Alterna la variable de tema visual
   toggleModoOscuro(): void {
     this.esModoOscuro = !this.esModoOscuro;
     this.aplicarTema();
@@ -80,53 +90,44 @@ export class App implements OnInit {
     }
   }
 
-  // Agrega un nuevo ticket y actualiza la vista y la BD
+  // Registra un nuevo incidente en la base de datos de Supabase
   agregarTicket(nuevoTicket: any): void {
     if (!nuevoTicket) return;
 
-    const idCalculado = this.tickets.length > 0 ? Math.max(...this.tickets.map(t => t.id)) + 1 : 1;
-
-    const ticketCompleto: Ticket = {
-      id: idCalculado,
-      titulo: nuevoTicket.titulo || '',
-      descripcion: nuevoTicket.descripcion || '',
-      categoria: nuevoTicket.categoria || '',
-      prioridad: nuevoTicket.prioridad || '',
+    const payload = {
+      titulo: nuevoTicket.titulo,
+      descripcion: nuevoTicket.descripcion,
+      categoria: nuevoTicket.categoria,
+      prioridad: nuevoTicket.prioridad,
       estado: 'Pendiente'
     };
 
-    // 1. REACTIVIDAD INMEDIATA: Reasignar el arreglo desencadena la detección de cambios en Angular
-    this.tickets = [...this.tickets, ticketCompleto];
-
-    // 2. PERSISTENCIA EN BD: Envía el ticket por HTTP POST al backend conectado a Supabase
-    this.http.post<Ticket>(this.apiUrl, ticketCompleto).subscribe({
-      next: (respuesta) => {
-        console.log('Ticket guardado correctamente en Supabase/BD:', respuesta);
+    this.http.post<Ticket[]>(this.supabaseUrl, payload, this.httpOptions).subscribe({
+      next: () => {
+        this.cargarTickets(); // Vuelve a consultar Supabase para actualizar la lista y métricas
       },
       error: (err) => {
-        console.error('Error al guardar en la BD (se mantiene en la vista local):', err);
+        console.error('Error al insertar ticket en Supabase:', err);
       }
     });
   }
 
-  // Cambia el estado a 'Resuelto' localmente y en BD
+  // Cambia el estado del ticket a 'Resuelto' en Supabase
   resolverTicket(id: number): void {
-    const ticket = this.tickets.find(t => t.id === id);
-    if (ticket) {
-      ticket.estado = 'Resuelto';
-      this.tickets = [...this.tickets]; // Notifica el cambio a la vista
-
-      this.http.put(`${this.apiUrl}/${id}`, { estado: 'Resuelto' }).subscribe({
-        error: (err) => console.error('Error actualizando ticket:', err)
-      });
-    }
+    const url = `${this.supabaseUrl}?id=eq.${id}`;
+    
+    this.http.patch(url, { estado: 'Resuelto' }, this.httpOptions).subscribe({
+      next: () => this.cargarTickets(),
+      error: (err) => console.error('Error actualizando ticket:', err)
+    });
   }
 
-  // Elimina un ticket localmente y en BD
+  // Elimina la fila correspondiente en la base de datos Supabase
   eliminarTicket(id: number): void {
-    this.tickets = this.tickets.filter(t => t.id !== id);
+    const url = `${this.supabaseUrl}?id=eq.${id}`;
 
-    this.http.delete(`${this.apiUrl}/${id}`).subscribe({
+    this.http.delete(url, this.httpOptions).subscribe({
+      next: () => this.cargarTickets(),
       error: (err) => console.error('Error eliminando ticket:', err)
     });
   }
